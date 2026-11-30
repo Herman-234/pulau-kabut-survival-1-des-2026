@@ -1,3 +1,10 @@
+// PULAU KABUT — entrypoint for this survival entry: seven days on a foggy island,
+// where daylight, hunger and thirst, nine crafting recipes, six enemies and a small
+// building system all run from the static game/ files beside this script. The program
+// below copies game/ and screenshots/ into the output folder and writes dossier.json,
+// the summary the judge reads. Win by finishing the Little Boat before day seven ends,
+// or by staying alive through all seven days.
+//
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
