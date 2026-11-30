@@ -123,7 +123,7 @@ export const PLAYER = {
   maxHealth: 100,
   maxHunger: 100,
   maxThirst: 100,
-  hungerDrain: 0.30, // per second
+  hungerDrain: 0.45, // per second — v2: diketatkan (v1 0.30 terasa longgar di playtest)
   thirstDrain: 0.38, // per second
   starveDps: 1.6,
   dehydrateDps: 2.0,

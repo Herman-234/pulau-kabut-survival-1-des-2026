@@ -466,6 +466,7 @@ function drawPlayer(ctx, world) {
   const p = world.player;
   ctx.save();
   ctx.translate(p.x, p.y);
+  ctx.scale(1.25, 1.25); // v2: karakter dibesarkan ~25% (v1 terasa kecil)
   if (p.hurtFlash > 0) ctx.globalAlpha = 0.5 + Math.sin(world.time * 40) * 0.3;
   // Shadow.
   ctx.fillStyle = 'rgba(0,0,0,0.3)';
@@ -508,11 +509,11 @@ function drawPlayer(ctx, world) {
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(fx * 18, fy * 18 - 6);
-    ctx.lineTo(p.fishingSpot.x - p.x, p.fishingSpot.y - p.y);
+    ctx.lineTo((p.fishingSpot.x - p.x) / 1.25, (p.fishingSpot.y - p.y) / 1.25);
     ctx.stroke();
     ctx.fillStyle = '#fff';
     ctx.beginPath();
-    ctx.arc(p.fishingSpot.x - p.x, p.fishingSpot.y - p.y, 3, 0, TAU);
+    ctx.arc((p.fishingSpot.x - p.x) / 1.25, (p.fishingSpot.y - p.y) / 1.25, 3, 0, TAU);
     ctx.fill();
   }
   ctx.restore();
@@ -768,13 +769,13 @@ function drawWeather(ctx, world) {
     ctx.stroke();
   }
   if (world.weather === 'kabut' || world.weather === 'hujan') {
-    const fogA = world.weather === 'kabut' ? 0.16 : 0.08;
+    const fogA = world.weather === 'kabut' ? 0.30 : 0.14;
     ctx.fillStyle = `rgba(220,225,230,${fogA})`;
-    for (let i = 0; i < 5; i += 1) {
+    for (let i = 0; i < 6; i += 1) {
       const fx = ((i * 331 + t * 12) % (VIEW_W + 400)) - 200;
-      const fy = 80 + i * 130;
+      const fy = 60 + i * 120;
       ctx.beginPath();
-      ctx.ellipse(fx, fy, 260, 70, 0, 0, TAU);
+      ctx.ellipse(fx, fy, 320, 85, 0, 0, TAU);
       ctx.fill();
     }
   }
@@ -790,7 +791,7 @@ function drawDarkness(ctx, world) {
   }
   const d = darkCanvas.getContext('2d');
   d.clearRect(0, 0, VIEW_W, VIEW_H);
-  const alpha = (1 - light) * 0.86;
+  const alpha = (1 - light) * 0.93;
   d.fillStyle = `rgba(4,8,24,${alpha})`;
   d.fillRect(0, 0, VIEW_W, VIEW_H);
   // Punch light holes: player, torch, fires, huts.
